@@ -1,0 +1,58 @@
+[package]
+name = "chimera-indexer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Async runtime
+tokio = { workspace = true, features = ["full"] }
+
+# Woker runtime
+rayon = { workspace = true }
+
+# Ethereum libraries
+alloy = { workspace = true, features = ["providers", "rpc", "rpc-types", "rpc-types-trace"] }
+
+# Reth libraries
+reth-chainspec = { workspace = true }
+reth-evm = { workspace = true }
+reth-evm-ethereum = { workspace = true }
+reth-primitives-traits = { workspace = true }
+
+# EVM execution
+revm = { workspace = true, features = [
+    "alloydb",
+    "std",
+    "serde",
+    "memory_limit",
+] }
+
+# HTTP client
+reqwest = { workspace = true, features = ["json"] }
+
+# Database
+chimera-db = { workspace = true }
+
+# Error handling
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+
+# Serialization
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+
+# Logging
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true, features = ["env-filter"] }
+
+# Future utilities
+futures = { workspace = true }
+
+# Config management
+clap = { workspace = true, features = ["derive", "env"] }
+dotenv = { workspace = true }
+
+# Utility
+async-trait = { workspace = true }
+rand = { workspace = true }
+chimera-common = { workspace = true }

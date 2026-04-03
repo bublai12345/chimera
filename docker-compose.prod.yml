@@ -1,0 +1,35 @@
+include:
+  - path:
+      - ./docker-compose.db.yml
+
+services:
+  indexer:
+    build:
+      dockerfile: Dockerfile
+      target: prod-indexer
+    environment:
+      MAX_STACK_SIZE: 10000000
+    restart: always
+    deploy:
+      replicas: 1
+    depends_on:
+      - scylla-node2
+    networks:
+      - chimera_network
+
+  reader:
+    build:
+      dockerfile: Dockerfile
+      target: prod-reader
+    environment:
+      MAX_STACK_SIZE: 10000000
+    restart: always
+    deploy:
+      replicas: 2
+    depends_on:
+      - scylla-node2
+    networks:
+      - chimera_network
+
+networks:
+  chimera_network:

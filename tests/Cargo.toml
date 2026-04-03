@@ -1,0 +1,12 @@
+[package]
+name = "phoenix_tests"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+alloy = { workspace = true}
+anyhow = { workspace = true }
+dotenv = { workspace = true }
+pretty_assertions = { workspace = true }
+tokio = { workspace = true, features = ["full"] }
+reqwest = { workspace = true }

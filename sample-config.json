@@ -1,0 +1,19 @@
+{
+  "bypassAll": false,
+  "chains": [
+    {
+      "bypass": false,
+      "chainId": 1,
+      "chainName": "eth-mainnet",
+      "dbUrl": [
+        "scylla-node1:9042",
+        "scylla-node2:9042",
+        "scylla-node3:9042"
+      ],
+      "executionNode": {
+        "http": "http://35.224.6.48:8545",
+        "ws": "ws://35.224.6.48:8546"
+      }
+    }
+  ]
+}

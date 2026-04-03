@@ -1,0 +1,42 @@
+[package]
+name = "chimera-reader"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Async runtime
+tokio = { workspace = true, features = ["full"] }
+futures = { workspace = true }
+
+# Ethereum libraries
+alloy = { workspace = true, features = [
+    "providers",
+    "rpc",
+    "rpc-types",
+    "json-rpc",
+] }
+
+# Database
+chimera-db = { workspace = true }
+
+# Error handling
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+
+# Serialization
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+
+# Logging
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true, features = ["env-filter"] }
+
+# Config management
+dotenv = { workspace = true }
+
+# Request handling
+axum = { workspace = true }
+reqwest = { workspace = true, features = ["json"] }
+
+# Utility
+chimera-common = { workspace = true }

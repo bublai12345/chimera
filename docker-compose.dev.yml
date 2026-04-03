@@ -1,0 +1,53 @@
+include:
+  - path:
+    - ./docker-compose.db.yml
+
+services:
+  indexer:
+    build:
+      dockerfile: Dockerfile
+      target: dev-indexer
+    env_file:
+     - .env.example/indexer.env
+    environment:
+      MAX_STACK_SIZE: 10000000
+    restart: always
+    volumes:
+      - ./sample-config.json:/etc/config.json
+    deploy:
+      replicas: 1
+    depends_on:
+      - scylla-node2
+    networks:
+      - chimera_network
+
+  reader:
+    build:
+      dockerfile: Dockerfile
+      target: dev-reader
+    environment:
+      MAX_STACK_SIZE: 10000000
+    env_file:
+     - .env.example/reader.env
+    restart: always
+    volumes:
+      - ./sample-config.json:/etc/config.json
+    deploy:
+      replicas: 2
+    depends_on:
+      - scylla-node2
+    networks:
+      - chimera_network
+
+  tests:
+    container_name: chimera-tests
+    build:
+      dockerfile: Dockerfile
+      target: tests
+    env_file:
+     - .env.example/tests.env
+    networks:
+      - chimera_network
+
+networks:
+  chimera_network:
